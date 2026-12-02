@@ -16,3 +16,17 @@ database data:
    ```bash
    docker compose down
    ```
+
+Migrations:
+
+   ```bash
+   docker compose exec web alembic init -t async migrations
+   ```
+
+   ```bash
+   docker compose exec web alembic revision --autogenerate -m "..."
+   ```
+
+   ```bash
+   docker compose exec web alembic upgrade head
+   ```
