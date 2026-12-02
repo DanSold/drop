@@ -1,0 +1,18 @@
+Install the dependencies:
+
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
+
+Build and start the application and PostgreSQL:
+
+   ```bash
+   docker compose up --build
+   ```
+
+To remove the containers and keep the
+database data:
+
+   ```bash
+   docker compose down
+   ```
