@@ -30,6 +30,11 @@ class Size(StrEnum):
     XXL = "XXL"
     ONE_SIZE = "OS"
 
+class ProductCondition(StrEnum):
+    SLECHT = "Slecht"
+    GOED = "Goed"
+    UITSTEKEND = "Uitstekend"
+    ALS_NIEUW = "Als-Nieuw"
 
 class ShippingMethod(StrEnum):
     POSTNL = "postnl"
