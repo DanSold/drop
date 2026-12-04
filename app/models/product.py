@@ -16,7 +16,7 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.database import Base
-from app.models.enums import Category, Size, pg_enum
+from app.models.enums import Category, Size, ProductCondition, pg_enum
 
 if TYPE_CHECKING:
     from app.models.order import Order
@@ -27,7 +27,6 @@ NEW_PERIOD = timedelta(days=14)
 class Product(Base):
     __tablename__ = "products"
     __table_args__ = (
-        CheckConstraint("condition BETWEEN 1 AND 5", name="ck_products_condition_1_5"),
         CheckConstraint("price >= 0", name="ck_products_price_not_negative"),
     )
 
@@ -37,7 +36,7 @@ class Product(Base):
     material: Mapped[str | None] = mapped_column(String(120))
     price: Mapped[Decimal] = mapped_column(Numeric(10, 2))
     size: Mapped[Size] = mapped_column(pg_enum(Size, "product_size"))
-    condition: Mapped[int] = mapped_column(SmallInteger)
+    condition: Mapped[ProductCondition] = mapped_column(pg_enum(ProductCondition, "product_condition"))
     category: Mapped[Category] = mapped_column(
         pg_enum(Category, "product_category"), index=True
     )
