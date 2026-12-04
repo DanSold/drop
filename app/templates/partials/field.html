@@ -1,10 +1,18 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
-
-</body>
-</html>
+{# Gebruik: {% with name=..., label=..., type=..., value=..., placeholder=..., autocomplete=... %} #}
+<div class="field{% if errors.get(name) %} field--error{% endif %}">
+  <label class="field__label" for="{{ name }}">{{ label }}</label>
+  <input
+    class="field__input"
+    id="{{ name }}"
+    name="{{ name }}"
+    type="{{ type or 'text' }}"
+    value="{{ value or '' }}"
+    placeholder="{{ placeholder or '' }}"
+    autocomplete="{{ autocomplete or 'off' }}"
+    required
+    {% if errors.get(name) %}aria-invalid="true" aria-describedby="{{ name }}-error"{% endif %}
+  >
+  {% if errors.get(name) %}
+    <p class="field__error" id="{{ name }}-error">{{ errors[name] }}</p>
+  {% endif %}
+</div>
