@@ -10,6 +10,10 @@ class Settings(BaseSettings):
     postgres_host: str = "db"
     postgres_port: int = 5432
     debug: bool = False
+    secret_key: str
+    jwt_algorithm: str = "HS256"
+    access_token_expire_minutes: int = 60 * 24
+    cookie_secure: bool = False
 
     @property
     def database_url(self) -> str:
