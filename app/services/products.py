@@ -55,3 +55,33 @@ async def list_catalog(session: AsyncSession, page: int) -> CatalogPage:
 
 async def get_product(session: AsyncSession, product_id: int) -> Product | None:
     return await session.get(Product, product_id)
+
+
+async def update_product(
+    session: AsyncSession,
+    product: Product,
+    data: ProductCreate,
+    image_urls: list[str] | None,
+) -> list[str]:
+    """Werkt het product bij. Geeft de URL's van vervangen foto's terug."""
+    for field, value in data.model_dump().items():
+        setattr(product, field, value)
+
+    old_urls: list[str] = []
+    if image_urls is not None:
+        old_urls = [image.url for image in product.images]
+        product.images = [
+            ProductImage(url=url, position=position)
+            for position, url in enumerate(image_urls)
+        ]
+
+    await session.commit()
+    return old_urls
+
+
+async def delete_product(session: AsyncSession, product: Product) -> list[str]:
+    """Verwijdert het product en geeft de URL's van zijn foto's terug."""
+    urls = [image.url for image in product.images]
+    await session.delete(product)
+    await session.commit()
+    return urls

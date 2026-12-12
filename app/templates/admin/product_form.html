@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Nieuw product{% endblock %}
+{% block title %}{{ "Product bewerken" if product else "Nieuw product" }}{% endblock %}
 
 {% macro error(name) %}
   {% if errors.get(name) %}
@@ -32,8 +32,13 @@
   <header class="admin-hero admin-hero--compact">
     <div>
       <span class="pill">Beheer</span>
-      <h1 class="admin-hero__title">Nieuw product</h1>
-      <p class="admin-hero__text">Vul de gegevens in en upload foto's. Na het opslaan staat het item direct in de catalogus.</p>
+      {% if product %}
+        <h1 class="admin-hero__title">Product bewerken</h1>
+        <p class="admin-hero__text">Pas de gegevens van <strong>{{ product.name }}</strong> aan. De wijzigingen zijn direct zichtbaar in de catalogus.</p>
+      {% else %}
+        <h1 class="admin-hero__title">Nieuw product</h1>
+        <p class="admin-hero__text">Vul de gegevens in en upload foto's. Na het opslaan staat het item direct in de catalogus.</p>
+      {% endif %}
     </div>
   </header>
 
@@ -42,7 +47,7 @@
   {% endif %}
 
   <div class="admin-layout">
-    <form class="admin-form" action="/beheer/nieuw" method="post" enctype="multipart/form-data" novalidate>
+    <form class="admin-form" action="{{ '/beheer/%d/bewerken' % product.id if product else '/beheer/nieuw' }}" method="post" enctype="multipart/form-data" novalidate>
       <fieldset class="panel form-section">
         <legend class="form-section__title"><span class="form-section__num">01</span> Basisgegevens</legend>
 
@@ -88,12 +93,21 @@
       <fieldset class="panel form-section">
         <legend class="form-section__title"><span class="form-section__num">03</span> Foto's</legend>
 
+        {% if product %}
+          <ul class="current-photos">
+            {% for image in product.images %}
+              <li><img src="{{ image.url }}" alt="Foto {{ loop.index }}" width="88" height="96" loading="lazy"></li>
+            {% endfor %}
+          </ul>
+          <p class="form-section__hint">Kies nieuwe foto's om alle huidige te vervangen. Laat leeg om ze te houden.</p>
+        {% endif %}
+
         <div class="field{% if errors.get('photos') %} field--error{% endif %}">
           <label class="dropzone" for="photos">
             <span class="dropzone__icon" aria-hidden="true">+</span>
-            <span class="dropzone__title">Kies foto's</span>
+            <span class="dropzone__title">{{ "Nieuwe foto's kiezen" if product else "Kies foto's" }}</span>
             <span class="dropzone__text">Maximaal {{ max_images }} · JPG, PNG of WebP · tot 5 MB per foto</span>
-            <input class="dropzone__input" id="photos" name="photos" type="file" multiple required
+            <input class="dropzone__input" id="photos" name="photos" type="file" multiple {% if not product %}required{% endif %}
                    accept="image/jpeg,image/png,image/webp" {{ invalid("photos") }}>
           </label>
           {{ error("photos") }}
@@ -103,7 +117,7 @@
       <div class="admin-form__actions">
         <a class="btn btn--outline" href="/beheer">Annuleren</a>
         <button class="btn" type="submit">
-          Product toevoegen <span class="btn__arrow" aria-hidden="true">→</span>
+          {{ "Wijzigingen opslaan" if product else "Product toevoegen" }} <span class="btn__arrow" aria-hidden="true">→</span>
         </button>
       </div>
     </form>
