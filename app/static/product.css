@@ -1,0 +1,247 @@
+/* =========================================================
+   product.css — productpagina /product/{id}
+   Wordt na style.css geladen en gebruikt dezelfde variabelen.
+   ========================================================= */
+
+.back-link {
+    white-space: nowrap;
+}
+
+.product-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
+    gap: 56px;
+    align-items: start;
+    padding-top: 40px;
+    padding-bottom: 80px;
+}
+
+/* Galerij: radioknoppen + labels, zonder JavaScript */
+.gallery {
+    position: relative;
+    display: grid;
+    gap: 12px;
+}
+
+.gallery__radio {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.gallery__image {
+    display: none;
+    grid-area: 1 / 1;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    background: var(--color-sage-light);
+}
+
+.gallery__radio:checked + .gallery__image,
+.gallery__image--empty {
+    display: block;
+}
+
+.gallery__image--empty {
+    display: grid;
+    place-items: center;
+    background: #E4EAEE;
+}
+
+.gallery__image--empty img {
+    width: 30%;
+    max-width: 180px;
+}
+
+.gallery__thumbs {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.gallery__thumb {
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    opacity: 0.75;
+    transition: opacity 0.2s, border-color 0.2s;
+}
+
+.gallery__thumb:hover {
+    opacity: 1;
+}
+
+.gallery__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Actieve miniatuur: maximaal 6 foto's per product */
+.gallery__radio:nth-of-type(1):checked ~ .gallery__thumbs .gallery__thumb:nth-child(1),
+.gallery__radio:nth-of-type(2):checked ~ .gallery__thumbs .gallery__thumb:nth-child(2),
+.gallery__radio:nth-of-type(3):checked ~ .gallery__thumbs .gallery__thumb:nth-child(3),
+.gallery__radio:nth-of-type(4):checked ~ .gallery__thumbs .gallery__thumb:nth-child(4),
+.gallery__radio:nth-of-type(5):checked ~ .gallery__thumbs .gallery__thumb:nth-child(5),
+.gallery__radio:nth-of-type(6):checked ~ .gallery__thumbs .gallery__thumb:nth-child(6) {
+    border-color: var(--color-accent);
+    opacity: 1;
+}
+
+/* Toetsenbord: pijltjestoetsen wisselen de foto, de miniatuur krijgt een rand */
+.gallery__radio:nth-of-type(1):focus-visible ~ .gallery__thumbs .gallery__thumb:nth-child(1),
+.gallery__radio:nth-of-type(2):focus-visible ~ .gallery__thumbs .gallery__thumb:nth-child(2),
+.gallery__radio:nth-of-type(3):focus-visible ~ .gallery__thumbs .gallery__thumb:nth-child(3),
+.gallery__radio:nth-of-type(4):focus-visible ~ .gallery__thumbs .gallery__thumb:nth-child(4),
+.gallery__radio:nth-of-type(5):focus-visible ~ .gallery__thumbs .gallery__thumb:nth-child(5),
+.gallery__radio:nth-of-type(6):focus-visible ~ .gallery__thumbs .gallery__thumb:nth-child(6) {
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+}
+
+/* Informatie rechts blijft staan tijdens het scrollen */
+.product-detail__info {
+    position: sticky;
+    top: calc(var(--header-height) + 24px);
+}
+
+.product-detail__name {
+    margin-top: 8px;
+    font-size: clamp(36px, 4.4vw, 64px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+.product-detail__price {
+    margin-top: 20px;
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.specs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 24px 0 0;
+    padding: 16px 0;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.specs__item {
+    padding: 0 16px;
+    border-left: 1px solid var(--color-border);
+}
+
+.specs__item:first-child {
+    padding-left: 0;
+    border-left: 0;
+}
+
+.specs dt {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+}
+
+.specs dd {
+    margin: 6px 0 0;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.product-detail__about {
+    margin-top: 28px;
+}
+
+.product-detail__heading {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.product-detail__text {
+    margin-top: 10px;
+    color: var(--color-muted);
+    font-size: 15px;
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+.product-detail__buy {
+    margin-top: 28px;
+}
+
+.material-box {
+    margin: 24px 0;
+    padding: 16px;
+    border-radius: var(--radius-sm);
+    background: var(--color-sage-light);
+}
+
+.material-box .eyebrow {
+    font-size: 10px;
+}
+
+.material-box__value {
+    margin-top: 6px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.btn.is-disabled,
+.btn.is-disabled:hover {
+    background: var(--color-border);
+    border-color: var(--color-border);
+    color: var(--color-muted);
+    cursor: not-allowed;
+}
+
+.product-detail__note {
+    margin-top: 10px;
+    text-align: center;
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+@media (max-width: 1024px) {
+    .product-detail {
+        grid-template-columns: minmax(0, 1fr) minmax(300px, 1fr);
+        gap: 32px;
+    }
+}
+
+@media (max-width: 768px) {
+    .product-detail {
+        grid-template-columns: 1fr;
+        padding-top: 20px;
+    }
+
+    .product-detail__info {
+        position: static;
+    }
+
+    .gallery__thumbs {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+    }
+}
+
+@media (max-width: 420px) {
+    .back-link {
+        font-size: 13px;
+    }
+}

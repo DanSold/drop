@@ -52,3 +52,6 @@ async def list_catalog(session: AsyncSession, page: int) -> CatalogPage:
         .limit(PAGE_SIZE)
     )
     return CatalogPage(items=list(result), total=total, page=page, pages=pages)
+
+async def get_product(session: AsyncSession, product_id: int) -> Product | None:
+    return await session.get(Product, product_id)
