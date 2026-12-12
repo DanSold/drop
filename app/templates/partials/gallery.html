@@ -1,0 +1,23 @@
+<div class="gallery">
+    {% for image in product.images %}
+        <input class="gallery__radio" type="radio" name="foto" id="foto-{{ loop.index }}"
+               {% if loop.first %}checked{% endif %}
+               aria-label="Foto {{ loop.index }} van {{ loop.length }}">
+        <img class="gallery__image" src="{{ image.url }}"
+             alt="{{ product.name }}, foto {{ loop.index }}" width="800" height="880">
+    {% else %}
+        <div class="gallery__image gallery__image--empty">
+            <img src="{{ url_for('static', path='img/error.png') }}" alt="Geen foto">
+        </div>
+    {% endfor %}
+
+    {% if product.images | length > 1 %}
+        <div class="gallery__thumbs">
+            {% for image in product.images %}
+                <label class="gallery__thumb" for="foto-{{ loop.index }}">
+                    <img src="{{ image.url }}" alt="" loading="lazy" width="200" height="200">
+                </label>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>

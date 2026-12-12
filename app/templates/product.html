@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block header_center %}
+    <a class="nav-link back-link" href="/#catalogus">← Terug naar catalogus</a>
+{% endblock %}
+
+{% block content %}
+<article class="container product-detail">
+    {% include "partials/gallery.html" %}
+
+    <div class="product-detail__info">
+        <p class="eyebrow">{{ category_labels[product.category] }}</p>
+        <h1 class="product-detail__name">{{ product.name }}</h1>
+        <p class="product-detail__price">{{ product.price | euro }}</p>
+
+        <dl class="specs">
+            <div class="specs__item">
+                <dt>Maat</dt>
+                <dd>{{ size_labels[product.size] }}</dd>
+            </div>
+            <div class="specs__item">
+                <dt>Staat</dt>
+                <dd>{{ condition_labels[product.condition] }}</dd>
+            </div>
+            <div class="specs__item">
+                <dt>Uniek</dt>
+                <dd>1 stuk</dd>
+            </div>
+        </dl>
+
+        {% if product.description %}
+            <section class="product-detail__about">
+                <h2 class="product-detail__heading">Over dit item</h2>
+                <p class="product-detail__text">{{ product.description }}</p>
+            </section>
+        {% endif %}
+
+        {% if product.material %}
+            <div class="material-box">
+                <p class="eyebrow eyebrow--muted">Materiaal</p>
+                <p class="material-box__value">{{ product.material }}</p>
+            </div>
+        {% endif %}
+
+        <div class="product-detail__buy">
+            {% if product.is_sold %}
+                <span class="btn btn--block is-disabled" aria-disabled="true">Verkocht</span>
+                <p class="product-detail__note">Dit item heeft al een nieuwe eigenaar.</p>
+            {% elif current_user and current_user.role == "admin" %}
+                <span class="btn btn--block is-disabled" aria-disabled="true">Kopen</span>
+                <p class="product-detail__note">Beheerders kunnen geen items kopen.</p>
+            {% else %}
+                {% set checkout_url = "/afrekenen/" ~ product.id %}
+                <a class="btn btn--block"
+                   href="{{ checkout_url if current_user else '/inloggen?next=' ~ checkout_url }}">
+                    Kopen <span class="btn__arrow" aria-hidden="true">→</span>
+                </a>
+                <p class="product-detail__note">Veilig betalen · Verzending met tracking</p>
+            {% endif %}
+        </div>
+    </div>
+</article>
+{% endblock %}
