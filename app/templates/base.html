@@ -34,9 +34,10 @@
                     <span class="account-menu__name">{{ current_user.full_name }}</span>
                 </summary>
                 <div class="account-menu__panel">
-                    <a href="/bestellingen">Mijn bestellingen</a>
                     {% if current_user.role == "admin" %}
                     <a href="/beheer">Beheer</a>
+                    {% else %}
+                    <a href="/bestellingen">Mijn bestellingen</a>
                     {% endif %}
                     <form action="/uitloggen" method="post">
                         <button type="submit">Uitloggen</button>

@@ -54,3 +54,12 @@ async def get_user_order(session: AsyncSession, user: User, order_id: int) -> Or
         .options(selectinload(Order.product))
         .where(Order.id == order_id, Order.user_id == user.id)
     )
+
+async def list_user_orders(session: AsyncSession, user: User) -> list[Order]:
+    result = await session.scalars(
+        select(Order)
+        .options(selectinload(Order.product))
+        .where(Order.user_id == user.id)
+        .order_by(Order.created_at.desc(), Order.id.desc())
+    )
+    return list(result)
