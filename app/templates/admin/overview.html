@@ -33,6 +33,16 @@
       <span class="notice__icon" aria-hidden="true">✓</span>
       <span><strong>{{ added.name }}</strong> staat nu in de catalogus.</span>
     </p>
+  {% elif updated %}
+    <p class="notice" role="status">
+      <span class="notice__icon" aria-hidden="true">✓</span>
+      <span>Wijzigingen in <strong>{{ updated.name }}</strong> zijn opgeslagen.</span>
+    </p>
+  {% elif deleted %}
+    <p class="notice" role="status">
+      <span class="notice__icon" aria-hidden="true">✓</span>
+      <span><strong>{{ deleted }}</strong> is verwijderd uit de catalogus.</span>
+    </p>
   {% endif %}
 
   {% if products %}
@@ -42,6 +52,7 @@
         <span>Prijs</span>
         <span>Status</span>
         <span>Toegevoegd</span>
+        <span>Acties</span>
       </div>
       <ul class="admin-list">
         {% for product in products %}
@@ -66,6 +77,12 @@
               </span>
             </p>
             <p class="admin-list__date">{{ product.created_at.strftime("%d-%m-%Y") }}</p>
+            <div class="admin-list__actions">
+              <a class="icon-btn" href="/beheer/{{ product.id }}/bewerken">Bewerken</a>
+              {% if not product.is_sold %}
+                <a class="icon-btn icon-btn--danger" href="/beheer/{{ product.id }}/verwijderen">Verwijderen</a>
+              {% endif %}
+            </div>
           </li>
         {% endfor %}
       </ul>

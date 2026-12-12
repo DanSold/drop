@@ -24,10 +24,14 @@ def detect_extension(data: bytes) -> str | None:
     return None
 
 
-async def read_images(files: list[UploadFile]) -> list[tuple[bytes, str]]:
+async def read_images(
+    files: list[UploadFile], required: bool = True
+) -> list[tuple[bytes, str]]:
     files = [file for file in files if file.filename]
     if not files:
-        raise ImageError("Voeg minstens één foto toe")
+        if required:
+            raise ImageError("Voeg minstens één foto toe")
+        return []
     if len(files) > MAX_IMAGES:
         raise ImageError(f"Maximaal {MAX_IMAGES} foto's per product")
 
