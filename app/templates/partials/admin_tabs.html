@@ -1,0 +1,6 @@
+<nav class="admin-tabs" aria-label="Beheer">
+  <a class="admin-tabs__link{% if admin_tab == 'producten' %} is-active{% endif %}" href="/beheer"
+     {% if admin_tab == 'producten' %}aria-current="page"{% endif %}>Producten</a>
+  <a class="admin-tabs__link{% if admin_tab == 'bestellingen' %} is-active{% endif %}" href="/beheer/bestellingen"
+     {% if admin_tab == 'bestellingen' %}aria-current="page"{% endif %}>Bestellingen</a>
+</nav>

@@ -36,7 +36,7 @@
                         </div>
 
                         <div class="order-row__delivery">
-                            <span class="status-badge">{{ status_labels[order.status] }}</span>
+                            <span class="status-badge status-badge--{{ order.status }}">{{ status_labels[order.status] }}</span>
                             <p class="order-row__meta">{{ shipping_labels[order.shipping_method] }}</p>
                         </div>
 
