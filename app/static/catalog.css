@@ -1,0 +1,253 @@
+/* =========================================================
+     catalog.css — catalogus op de homepage
+     Wordt na style.css geladen en gebruikt dezelfde variabelen.
+     ========================================================= */
+
+/* ============ 1. Kop van de catalogus ============ */
+.catalog {
+    padding-bottom: 96px;
+}
+
+.catalog__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.catalog__count {
+    margin-top: 4px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.catalog__page {
+    color: var(--color-muted);
+    font-size: 14px;
+}
+
+/* ============ 2. Raster met kaarten ============ */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.product-card__link {
+    display: block;
+    text-decoration: none;
+}
+
+.product-card__media {
+    position: relative;
+    aspect-ratio: 10 / 11;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    background: var(--color-sage-light);
+}
+
+.product-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.product-card__media .product-card__placeholder {
+    object-fit: contain;
+    padding: 22%;
+    background: #E4EAEE;
+}
+
+.product-card__link:hover .product-card__media img {
+    transform: scale(1.04);
+}
+
+.badge-new {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 9px;
+    background: var(--color-accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.product-card__arrow {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--color-surface);
+    font-size: 16px;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.product-card__link:hover .product-card__arrow {
+    background: var(--color-text);
+    color: var(--color-bg);
+    transform: rotate(45deg);
+}
+
+.product-card__info {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 0 14px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.product-card__category {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+}
+
+.product-card__name {
+    margin-top: 4px;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.product-card__price {
+    font-size: 17px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.product-card__meta {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 12px;
+    color: var(--color-muted);
+    font-size: 14px;
+}
+
+.product-card__meta strong {
+    margin-left: 4px;
+    color: var(--color-text);
+    font-weight: 700;
+}
+
+/* ============ 3. Lege catalogus ============ */
+.catalog-empty {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    padding: 72px 24px;
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-md);
+    text-align: center;
+}
+
+.catalog-empty__title {
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.catalog-empty__text {
+    color: var(--color-muted);
+    font-size: 15px;
+}
+
+/* ============ 4. Paginering ============ */
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 64px;
+}
+
+.pagination__step,
+.pagination__number {
+    display: grid;
+    place-items: center;
+    min-width: 42px;
+    height: 42px;
+    padding: 0 18px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color 0.2s;
+}
+
+.pagination__number {
+    padding: 0;
+}
+
+.pagination a:hover {
+    border-color: var(--color-text);
+}
+
+.pagination .is-current {
+    background: var(--color-text);
+    border-color: var(--color-text);
+    color: var(--color-bg);
+}
+
+.pagination .is-disabled {
+    color: var(--color-border);
+}
+
+/* ============ 5. Mobiel ============ */
+@media (max-width: 1024px) {
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .catalog {
+        padding-bottom: 64px;
+    }
+
+    .product-grid {
+        gap: 32px 12px;
+    }
+
+    .product-card__info {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .product-card__name,
+    .product-card__price {
+        font-size: 15px;
+    }
+
+    .product-card__meta {
+        flex-direction: column;
+        gap: 2px;
+        font-size: 13px;
+    }
+
+    .product-card__arrow {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+    }
+
+    .pagination__step {
+        padding: 0 14px;
+    }
+}
