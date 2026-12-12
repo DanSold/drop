@@ -36,12 +36,12 @@
     border: 0;
 }
 
-/* Kop met lijn erachter, zoals "Bezorgmethode ———" */
+
 .checkout__heading {
     display: flex;
     align-items: center;
     gap: 16px;
-    float: left; /* legend binnen de fieldset houden */
+    float: left;
     width: 100%;
     margin-bottom: 4px;
     padding: 0;
@@ -61,7 +61,7 @@
     clear: both;
 }
 
-/* Velden naast elkaar blijven bovenaan uitgelijnd, ook met een foutmelding */
+
 .checkout .form-grid {
     align-items: start;
 }
@@ -130,7 +130,7 @@
     white-space: nowrap;
 }
 
-/* Bankkeuze verschijnt alleen als iDEAL is gekozen */
+
 .choice-group {
     display: grid;
     gap: 10px;
@@ -221,7 +221,7 @@
     font-weight: 800;
 }
 
-/* Verzendkosten en totaal wisselen mee met de gekozen bezorgmethode */
+
 .only-ophalen {
     display: none;
 }
@@ -558,4 +558,15 @@
         text-align: left;
         font-size: 15px;
     }
+}
+
+/* ============ 7. Statuskleuren ============ */
+.status-badge--verzonden {
+    background: #DCE6EE;
+    color: var(--color-text);
+}
+
+.status-badge--bezorgd {
+    background: var(--color-text);
+    color: var(--color-bg);
 }

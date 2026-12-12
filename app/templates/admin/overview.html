@@ -4,6 +4,8 @@
 
 {% block content %}
 <section class="container admin">
+  {% with admin_tab="producten" %}{% include "partials/admin_tabs.html" %}{% endwith %}
+
   <header class="admin-hero">
     <div>
       <span class="pill">Beheer</span>

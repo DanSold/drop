@@ -1,6 +1,6 @@
 from decimal import Decimal
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
@@ -22,7 +22,7 @@ class ProductUnavailable(Exception):
 async def place_order(
     session: AsyncSession, user: User, product_id: int, data: CheckoutForm
 ) -> Order:
-    # FOR UPDATE: twee kopers tegelijk? De tweede wacht tot de eerste klaar is.
+
     product = await session.scalar(
         select(Product).where(Product.id == product_id).with_for_update()
     )
@@ -34,7 +34,7 @@ async def place_order(
         product_id=product.id,
         price_at_purchase=product.price,
         shipping_cost=SHIPPING_COSTS[data.shipping_method],
-        status=OrderStatus.BETAALD,  # betaling is gesimuleerd: altijd geslaagd
+        status=OrderStatus.BETAALD,
         **data.model_dump(),
     )
     product.is_sold = True
@@ -42,7 +42,7 @@ async def place_order(
 
     try:
         await session.commit()
-    except IntegrityError:  # orders.product_id is uniek: iemand was net eerder
+    except IntegrityError:
         await session.rollback()
         raise ProductUnavailable
     return order
@@ -63,3 +63,52 @@ async def list_user_orders(session: AsyncSession, user: User) -> list[Order]:
         .order_by(Order.created_at.desc(), Order.id.desc())
     )
     return list(result)
+
+
+
+ORDER_FLOW = {
+    OrderStatus.BETAALD: OrderStatus.VERZONDEN,
+    OrderStatus.VERZONDEN: OrderStatus.BEZORGD,
+}
+
+
+class InvalidStatusChange(Exception):
+    """De gevraagde status is niet de volgende stap."""
+
+
+async def list_all_orders(
+    session: AsyncSession, status: OrderStatus | None = None
+) -> list[Order]:
+    query = (
+        select(Order)
+        .options(selectinload(Order.product))
+        .order_by(Order.created_at.desc(), Order.id.desc())
+    )
+    if status is not None:
+        query = query.where(Order.status == status)
+    result = await session.scalars(query)
+    return list(result)
+
+
+async def count_orders_by_status(session: AsyncSession) -> dict[OrderStatus, int]:
+    rows = await session.execute(
+        select(Order.status, func.count()).group_by(Order.status)
+    )
+    counts = {status: 0 for status in OrderStatus}
+    counts.update(dict(rows.all()))
+    return counts
+
+
+async def get_order(session: AsyncSession, order_id: int) -> Order | None:
+    return await session.scalar(
+        select(Order).options(selectinload(Order.product)).where(Order.id == order_id)
+    )
+
+
+async def advance_order_status(
+    session: AsyncSession, order: Order, new_status: OrderStatus
+) -> None:
+    if ORDER_FLOW.get(order.status) != new_status:
+        raise InvalidStatusChange
+    order.status = new_status
+    await session.commit()

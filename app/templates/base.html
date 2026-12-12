@@ -35,7 +35,8 @@
                 </summary>
                 <div class="account-menu__panel">
                     {% if current_user.role == "admin" %}
-                    <a href="/beheer">Beheer</a>
+                    <a href="/beheer">Producten</a>
+                    <a href="/beheer/bestellingen">Bestellingen</a>
                     {% else %}
                     <a href="/bestellingen">Mijn bestellingen</a>
                     {% endif %}

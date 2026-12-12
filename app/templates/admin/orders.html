@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Bestellingen · Beheer{% endblock %}
+
+{% block content %}
+<section class="container admin">
+  {% with admin_tab="bestellingen" %}{% include "partials/admin_tabs.html" %}{% endwith %}
+
+  <header class="admin-hero">
+    <div>
+      <span class="pill">Beheer</span>
+      <h1 class="admin-hero__title">Bestellingen</h1>
+      <p class="admin-hero__text">Alle aankopen van klanten. Werk de status bij zodra een item is verzonden of bezorgd.</p>
+    </div>
+  </header>
+
+  <nav class="filter-tabs" aria-label="Filter op status">
+    <a class="filter-tabs__link{% if not active %} is-active{% endif %}" href="/beheer/bestellingen">
+      Alle <span class="filter-tabs__count">{{ total }}</span>
+    </a>
+    {% for value, label in status_labels.items() %}
+      <a class="filter-tabs__link{% if active == value %} is-active{% endif %}" href="/beheer/bestellingen?status={{ value }}">
+        {{ label }} <span class="filter-tabs__count">{{ counts[value] }}</span>
+      </a>
+    {% endfor %}
+  </nav>
+
+  {% if orders %}
+    <div class="panel order-table">
+      <div class="order-table__head" aria-hidden="true">
+        <span>Bestelling</span>
+        <span>Item</span>
+        <span>Klant</span>
+        <span>Totaal</span>
+        <span>Status</span>
+      </div>
+      <ul class="order-table__list">
+        {% for order in orders %}
+          <li>
+            <a class="order-table__row" href="/beheer/bestellingen/{{ order.id }}">
+              <div class="order-table__number">
+                <strong>#{{ "%05d" | format(order.id) }}</strong>
+                <span>{{ order.created_at | datum }}</span>
+              </div>
+              <div class="order-table__item">
+                <img src="{{ order.product.main_image or url_for('static', path='img/error.png') }}"
+                     alt="" width="48" height="52" loading="lazy">
+                <span>{{ order.product.name }}</span>
+              </div>
+              <div class="order-table__customer">
+                <strong>{{ order.full_name }}</strong>
+                <span>{{ shipping_labels[order.shipping_method] }}</span>
+              </div>
+              <p class="order-table__total">{{ order.total | euro }}</p>
+              <p class="order-table__status">
+                <span class="status-badge status-badge--{{ order.status }}">{{ status_labels[order.status] }}</span>
+              </p>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% elif active %}
+    <div class="empty-panel">
+      <h2 class="empty-panel__title">Geen bestellingen met status „{{ status_labels[active] }}”</h2>
+      <p class="empty-panel__text">Kies een ander filter of bekijk alle bestellingen.</p>
+      <a class="btn btn--small" href="/beheer/bestellingen">Alle bestellingen</a>
+    </div>
+  {% else %}
+    <div class="empty-panel">
+      <h2 class="empty-panel__title">Nog geen bestellingen</h2>
+      <p class="empty-panel__text">Zodra een klant iets koopt, verschijnt de bestelling hier.</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
