@@ -1,15 +1,16 @@
 from contextlib import asynccontextmanager
 
-from fastapi import Depends, FastAPI
+from fastapi import Depends, FastAPI, Request
+from fastapi.exception_handlers import http_exception_handler
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
-
-from app.db.database import engine, get_session
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.api import auth
-from fastapi.staticfiles import StaticFiles
-from app.web import auth_pages, pages
-from app.web.templating import BASE_DIR
+from app.db.database import engine, get_session
+from app.web import admin_pages, auth_pages, pages
+from app.web.templating import BASE_DIR, templates
 
 
 @asynccontextmanager
@@ -25,6 +26,17 @@ app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 app.include_router(auth.router)
 app.include_router(pages.router)
 app.include_router(auth_pages.router)
+app.include_router(admin_pages.router)
+
+
+@app.exception_handler(StarletteHTTPException)
+async def error_page(request: Request, exc: StarletteHTTPException):
+    is_page = not request.url.path.startswith(("/api", "/static"))
+    if is_page and exc.status_code in (403, 404):
+        return templates.TemplateResponse(
+            request, "error.html", {"status_code": exc.status_code}, status_code=exc.status_code
+        )
+    return await http_exception_handler(request, exc)
 
 
 @app.get("/health")

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}{{ "Geen toegang" if status_code == 403 else "Niet gevonden" }}{% endblock %}
+
+{% block header_nav %}
+  <a class="nav-link" href="/">← Terug naar catalogus</a>
+{% endblock %}
+
+{% block content %}
+<section class="container error-page">
+  <p class="eyebrow">{{ status_code }}</p>
+  {% if status_code == 403 %}
+    <h1 class="page-title">Geen toegang.</h1>
+    <p class="error-page__text">Deze pagina is alleen voor beheerders.</p>
+  {% else %}
+    <h1 class="page-title">Deze pagina bestaat niet.</h1>
+    <p class="error-page__text">Misschien is het item verkocht of klopt de link niet.</p>
+  {% endif %}
+  <a class="btn btn--small" href="/">Naar de catalogus</a>
+</section>
+{% endblock %}

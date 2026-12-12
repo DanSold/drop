@@ -4,6 +4,11 @@ FIELD_MESSAGES = {
     "missing": "Dit veld is verplicht",
     "string_too_short": "Minimaal {min_length} tekens",
     "string_too_long": "Maximaal {max_length} tekens",
+    "enum": "Kies een optie",
+    "less_than_equal": "Maximaal {le}",
+    "greater_than": "Moet groter zijn dan {gt}",
+    "decimal_parsing": "Voer een geldig bedrag in, bijvoorbeeld 24,95",
+    "decimal_max_places": "Maximaal 2 cijfers achter de komma",
 }
 
 

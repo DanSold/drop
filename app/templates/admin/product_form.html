@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}Nieuw product{% endblock %}
+
+{% macro error(name) %}
+  {% if errors.get(name) %}
+    <p class="field__error" id="{{ name }}-error">{{ errors[name] }}</p>
+  {% endif %}
+{% endmacro %}
+
+{% macro invalid(name) %}
+  {% if errors.get(name) %}aria-invalid="true" aria-describedby="{{ name }}-error"{% endif %}
+{% endmacro %}
+
+{% macro select(name, label, options, placeholder) %}
+  <div class="field{% if errors.get(name) %} field--error{% endif %}">
+    <label class="field__label" for="{{ name }}">{{ label }}</label>
+    <select class="field__input field__select" id="{{ name }}" name="{{ name }}" required {{ invalid(name) }}>
+      <option value="">{{ placeholder }}</option>
+      {% for value, text in options.items() %}
+        <option value="{{ value }}" {% if form.get(name) == value %}selected{% endif %}>{{ text }}</option>
+      {% endfor %}
+    </select>
+    {{ error(name) }}
+  </div>
+{% endmacro %}
+
+{% block content %}
+<section class="container admin">
+  <a class="admin-back" href="/beheer"><span aria-hidden="true">←</span> Terug naar overzicht</a>
+
+  <header class="admin-hero admin-hero--compact">
+    <div>
+      <span class="pill">Beheer</span>
+      <h1 class="admin-hero__title">Nieuw product</h1>
+      <p class="admin-hero__text">Vul de gegevens in en upload foto's. Na het opslaan staat het item direct in de catalogus.</p>
+    </div>
+  </header>
+
+  {% if errors %}
+    <p class="alert" role="alert">Controleer de gemarkeerde velden en selecteer de foto's opnieuw.</p>
+  {% endif %}
+
+  <div class="admin-layout">
+    <form class="admin-form" action="/beheer/nieuw" method="post" enctype="multipart/form-data" novalidate>
+      <fieldset class="panel form-section">
+        <legend class="form-section__title"><span class="form-section__num">01</span> Basisgegevens</legend>
+
+        {% with name="name", label="Naam", value=form.get("name"), placeholder="Bijvoorbeeld: Vintage leren tas" %}
+          {% include "partials/field.html" %}
+        {% endwith %}
+
+        <div class="field{% if errors.get('description') %} field--error{% endif %}">
+          <label class="field__label" for="description">Beschrijving <span class="field__optional">optioneel</span></label>
+          <textarea class="field__input field__textarea" id="description" name="description" rows="5"
+                    placeholder="Wat maakt dit item bijzonder?" {{ invalid("description") }}>{{ form.get('description', '') }}</textarea>
+          {{ error("description") }}
+        </div>
+      </fieldset>
+
+      <fieldset class="panel form-section">
+        <legend class="form-section__title"><span class="form-section__num">02</span> Details</legend>
+
+        <div class="form-grid">
+          {{ select("category", "Categorie", category_labels, "Kies een categorie") }}
+          {{ select("size", "Maat", size_labels, "Kies een maat") }}
+          {{ select("condition", "Staat", condition_labels, "Kies de staat") }}
+
+          <div class="field{% if errors.get('price') %} field--error{% endif %}">
+            <label class="field__label" for="price">Prijs</label>
+            <div class="field__money">
+              <span aria-hidden="true">€</span>
+              <input class="field__input" id="price" name="price" type="text" inputmode="decimal"
+                     value="{{ form.get('price', '') }}" placeholder="24,95" required {{ invalid("price") }}>
+            </div>
+            {{ error("price") }}
+          </div>
+        </div>
+
+        <div class="field{% if errors.get('material') %} field--error{% endif %}">
+          <label class="field__label" for="material">Materiaal <span class="field__optional">optioneel</span></label>
+          <input class="field__input" id="material" name="material" type="text"
+                 value="{{ form.get('material', '') }}" placeholder="Bijvoorbeeld: 100% katoen" {{ invalid("material") }}>
+          {{ error("material") }}
+        </div>
+      </fieldset>
+
+      <fieldset class="panel form-section">
+        <legend class="form-section__title"><span class="form-section__num">03</span> Foto's</legend>
+
+        <div class="field{% if errors.get('photos') %} field--error{% endif %}">
+          <label class="dropzone" for="photos">
+            <span class="dropzone__icon" aria-hidden="true">+</span>
+            <span class="dropzone__title">Kies foto's</span>
+            <span class="dropzone__text">Maximaal {{ max_images }} · JPG, PNG of WebP · tot 5 MB per foto</span>
+            <input class="dropzone__input" id="photos" name="photos" type="file" multiple required
+                   accept="image/jpeg,image/png,image/webp" {{ invalid("photos") }}>
+          </label>
+          {{ error("photos") }}
+        </div>
+      </fieldset>
+
+      <div class="admin-form__actions">
+        <a class="btn btn--outline" href="/beheer">Annuleren</a>
+        <button class="btn" type="submit">
+          Product toevoegen <span class="btn__arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </form>
+
+    <aside class="tips">
+      <p class="eyebrow eyebrow--muted">Tips</p>
+      <h2 class="tips__title">Zo verkoopt het beter</h2>
+      <ol class="tips__list">
+        <li>De <strong>eerste foto</strong> wordt de hoofdfoto in de catalogus.</li>
+        <li>Fotografeer bij daglicht op een rustige achtergrond.</li>
+        <li>Noem kleine gebreken eerlijk in de beschrijving.</li>
+        <li>Nieuwe items krijgen automatisch het label <span class="tag-new">NEW</span>.</li>
+      </ol>
+    </aside>
+  </div>
+</section>
+{% endblock %}
