@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Product verwijderen{% endblock %}
+
+{% block content %}
+<section class="container admin">
+  <a class="admin-back" href="/beheer"><span aria-hidden="true">←</span> Terug naar overzicht</a>
+
+  <div class="panel confirm">
+    <img class="confirm__image"
+         src="{{ product.main_image or url_for('static', path='img/error.png') }}"
+         alt="" width="120" height="132">
+
+    <div class="confirm__body">
+      <span class="pill">Beheer</span>
+      {% if product.is_sold %}
+        <h1 class="confirm__title">Dit item is verkocht</h1>
+        <p class="confirm__text">
+          <strong>{{ product.name }}</strong> hoort bij een bestelling en blijft daarom bewaard.
+          Je kunt de gegevens nog wel bewerken.
+        </p>
+        <div class="confirm__actions">
+          <a class="btn btn--outline" href="/beheer">Terug</a>
+          <a class="btn" href="/beheer/{{ product.id }}/bewerken">Bewerken</a>
+        </div>
+      {% else %}
+        <h1 class="confirm__title">Product verwijderen?</h1>
+        <p class="confirm__text">
+          <strong>{{ product.name }}</strong> ({{ product.price | euro }}) verdwijnt uit de catalogus,
+          samen met alle foto's. Dit kan niet ongedaan worden gemaakt.
+        </p>
+        <form class="confirm__actions" action="/beheer/{{ product.id }}/verwijderen" method="post">
+          <a class="btn btn--outline" href="/beheer">Annuleren</a>
+          <button class="btn btn--danger" type="submit">Ja, verwijderen</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
