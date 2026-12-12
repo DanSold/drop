@@ -2,6 +2,42 @@
 
 {% block title %}Catalogus{% endblock %}
 
+{% macro filter_select(name, label, options, selected, placeholder=None, active=None) %}
+    <label class="sr-only" for="filter-{{ name }}">{{ label }}</label>
+    <select class="pill-select{% if (selected if active is none else active) %} is-active{% endif %}" id="filter-{{ name }}" name="{{ name }}">
+        {% if placeholder %}<option value="">{{ placeholder }}</option>{% endif %}
+        {% for value, text in options.items() %}
+            <option value="{{ value }}" {% if selected == value %}selected{% endif %}>{{ text }}</option>
+        {% endfor %}
+    </select>
+{% endmacro %}
+
+{% block header_center %}
+    <form class="toolbar" action="/#catalogus" method="get" aria-label="Producten filteren">
+        {{ filter_select("type", "Type", category_labels, filters.category, "Alle types") }}
+        {{ filter_select("staat", "Staat", condition_labels, filters.condition, "Alle staten") }}
+
+        <div class="price-range{% if filters.min_price is not none or filters.max_price is not none %} is-active{% endif %}">
+            <span aria-hidden="true">€</span>
+            <label class="sr-only" for="filter-van">Prijs vanaf</label>
+            <input id="filter-van" name="van" type="text" inputmode="decimal" placeholder="van"
+                   value="{{ filters.min_price | replace('.', ',') if filters.min_price is not none else '' }}">
+            <span aria-hidden="true">–</span>
+            <label class="sr-only" for="filter-tot">Prijs tot</label>
+            <input id="filter-tot" name="tot" type="text" inputmode="decimal" placeholder="tot"
+                   value="{{ filters.max_price | replace('.', ',') if filters.max_price is not none else '' }}">
+        </div>
+
+        {{ filter_select("maat", "Maat", size_labels, filters.size, "Alle maten") }}
+        {{ filter_select("sorteer", "Sorteren", sort_options, filters.sort, active=filters.sort != "nieuw") }}
+
+        <button class="toolbar__submit" type="submit">Toon</button>
+        {% if filters.active or filters.sort != "nieuw" %}
+            <a class="toolbar__reset" href="/#catalogus">Wissen <span aria-hidden="true">×</span></a>
+        {% endif %}
+    </form>
+{% endblock %}
+
 {% block content %}
 <section class="container hero">
     <div class="hero__row">
@@ -31,10 +67,18 @@
         </ul>
         {% include "partials/pagination.html" %}
     {% else %}
-        <div class="catalog-empty">
-            <h3 class="catalog-empty__title">Nog niets te zien</h3>
-            <p class="catalog-empty__text">Er komen snel nieuwe drops aan. Kom later nog eens kijken.</p>
-        </div>
+        {% if filters.active %}
+            <div class="catalog-empty">
+                <h3 class="catalog-empty__title">Geen resultaten gevonden</h3>
+                <p class="catalog-empty__text">Probeer een ander type, een andere maat of een ruimere prijs.</p>
+                <a class="btn btn--small" href="/#catalogus">Filters wissen</a>
+            </div>
+        {% else %}
+            <div class="catalog-empty">
+                <h3 class="catalog-empty__title">Nog niets te zien</h3>
+                <p class="catalog-empty__text">Er komen snel nieuwe drops aan. Kom later nog eens kijken.</p>
+            </div>
+        {% endif %}
     {% endif %}
 </section>
 {% endblock %}

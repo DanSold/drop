@@ -1,7 +1,7 @@
 {% if catalog.pages > 1 %}
 <nav class="pagination" aria-label="Paginering">
   {% if catalog.page > 1 %}
-    <a class="pagination__step" href="/?pagina={{ catalog.page - 1 }}#catalogus">← Vorige</a>
+    <a class="pagination__step" href="/?{% if query %}{{ query }}&{% endif %}pagina={{ catalog.page - 1 }}#catalogus">← Vorige</a>
   {% else %}
     <span class="pagination__step is-disabled">← Vorige</span>
   {% endif %}
@@ -10,12 +10,12 @@
     {% if number == catalog.page %}
       <span class="pagination__number is-current" aria-current="page">{{ number }}</span>
     {% else %}
-      <a class="pagination__number" href="/?pagina={{ number }}#catalogus">{{ number }}</a>
+      <a class="pagination__number" href="/?{% if query %}{{ query }}&{% endif %}pagina={{ number }}#catalogus">{{ number }}</a>
     {% endif %}
   {% endfor %}
 
   {% if catalog.page < catalog.pages %}
-    <a class="pagination__step" href="/?pagina={{ catalog.page + 1 }}#catalogus">Volgende →</a>
+    <a class="pagination__step" href="/?{% if query %}{{ query }}&{% endif %}pagina={{ catalog.page + 1 }}#catalogus">Volgende →</a>
   {% else %}
     <span class="pagination__step is-disabled">Volgende →</span>
   {% endif %}
