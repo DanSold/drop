@@ -12,8 +12,29 @@
     </div>
 </section>
 
-<section class="container">
-    <p class="eyebrow eyebrow--muted">Catalogus</p>
-    <p class="placeholder-note">De catalogus bouwen we in de volgende stap.</p>
+<section class="container catalog" id="catalogus">
+    <div class="catalog__head">
+        <div>
+            <p class="eyebrow eyebrow--muted">Catalogus</p>
+            <h2 class="catalog__count">{{ catalog.total }} {{ "artikel" if catalog.total == 1 else "artikelen" }}</h2>
+        </div>
+        {% if catalog.pages > 1 %}
+            <p class="catalog__page">Pagina {{ catalog.page }} van {{ catalog.pages }}</p>
+        {% endif %}
+    </div>
+
+    {% if catalog.items %}
+        <ul class="product-grid">
+            {% for product in catalog.items %}
+                <li>{% include "partials/product_card.html" %}</li>
+            {% endfor %}
+        </ul>
+        {% include "partials/pagination.html" %}
+    {% else %}
+        <div class="catalog-empty">
+            <h3 class="catalog-empty__title">Nog niets te zien</h3>
+            <p class="catalog-empty__text">Er komen snel nieuwe drops aan. Kom later nog eens kijken.</p>
+        </div>
+    {% endif %}
 </section>
 {% endblock %}
