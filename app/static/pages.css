@@ -1,0 +1,621 @@
+/* =========================================================
+   pages.css — Beheer (admin) en foutpagina's
+   Wordt na style.css geladen en gebruikt dezelfde variabelen.
+   ========================================================= */
+
+/* ============ 0. Foutmeldingen in rood ============ */
+/* --color-accent is groen, dus fouten krijgen een eigen kleur.
+   Dit geldt ook voor inloggen en registreren. */
+:root {
+  --color-error: #b42318;
+  --color-error-bg: #fdecea;
+}
+
+.alert {
+  border-color: var(--color-error);
+  background: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+.field__error {
+  color: var(--color-error);
+}
+
+.field--error .field__input,
+.field--error .dropzone {
+  border-color: var(--color-error);
+}
+
+/* ============ 1. Pagina-opbouw ============ */
+.admin {
+  padding-block: 40px 96px;
+}
+
+.admin-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-muted);
+  transition: color 0.2s;
+}
+
+.admin-back:hover {
+  color: var(--color-text);
+}
+
+/* Kop met titel en knop */
+.admin-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.admin-hero__title {
+  margin-top: 16px;
+  font-size: clamp(40px, 7vw, 72px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.admin-hero__text {
+  max-width: 520px;
+  margin-top: 14px;
+  color: var(--color-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.admin-hero--compact .admin-hero__title {
+  font-size: clamp(36px, 6vw, 56px);
+}
+
+/* Algemene "kaart" */
+.panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+/* ============ 2. Statistieken ============ */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.stats__item {
+  padding: 20px 24px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.stats__item dt {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.stats__item dd {
+  margin: 8px 0 0;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.stats__item--dark {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+.stats__item--dark dt {
+  color: var(--color-sage);
+}
+
+/* ============ 3. Melding "toegevoegd" ============ */
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 14px 18px;
+  background: var(--color-sage-light);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+}
+
+.notice__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* ============ 4. Lege staat ============ */
+.empty-panel {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 64px 24px;
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.empty-panel__plus {
+  display: grid;
+  padding-bottom: 4px;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: var(--color-sage);
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.empty-panel__plus:hover {
+  transform: rotate(90deg);
+  background: var(--color-sage-light);
+}
+
+.empty-panel__title {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.empty-panel__text {
+  max-width: 380px;
+  margin-bottom: 8px;
+  color: var(--color-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ============ 5. Productlijst ============ */
+.panel:has(.admin-list) {
+  margin-top: 24px;
+  overflow: hidden;
+}
+
+.admin-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-list__head,
+.admin-list__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 110px 110px 110px;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+}
+
+.admin-list__head {
+  border-bottom: 1px solid var(--color-border);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.admin-list__item + .admin-list__item {
+  border-top: 1px solid var(--color-border);
+}
+
+.admin-list__item:hover {
+  background: var(--color-bg);
+}
+
+.admin-list__product {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.admin-list__product > div {
+  min-width: 0;
+}
+
+.admin-list__photo {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-sm);
+  background: var(--color-sage-light);
+  object-fit: cover;
+}
+
+.admin-list__name {
+  overflow: hidden;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.admin-list__meta,
+.admin-list__date {
+  margin-top: 4px;
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.admin-list__price {
+  font-weight: 800;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status--available {
+  background: var(--color-sage-light);
+  color: var(--color-accent);
+}
+
+.status--sold {
+  background: var(--color-bg);
+  color: var(--color-muted);
+}
+
+/* ============ 6. Formulier ============ */
+.admin-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+  gap: 32px;
+  margin-top: 32px;
+}
+
+.admin-form {
+  display: grid;
+  gap: 20px;
+}
+
+.form-section {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  margin: 0;
+  padding: 28px;
+}
+
+.form-section__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  float: left; /* zet legend binnen de kaart */
+  width: 100%;
+  margin-bottom: 4px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.form-section__title + * {
+  clear: both;
+}
+
+.form-section__num {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-sage);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.field__optional {
+  margin-left: 6px;
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.admin-form .field__input {
+  background-color: var(--color-surface);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.admin-form .field__input:focus {
+  outline: none;
+  border-color: var(--color-text);
+  box-shadow: 0 0 0 3px var(--color-sage-light);
+}
+
+.field__textarea {
+  min-height: 140px;
+  padding: 12px 14px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+/* Select met eigen pijltje */
+.field__select {
+  appearance: none;
+  padding-right: 40px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--color-text) 50%),
+    linear-gradient(135deg, var(--color-text) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+/* Prijs met €-teken */
+.field__money {
+  position: relative;
+}
+
+.field__money span {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  font-weight: 700;
+  color: var(--color-muted);
+}
+
+.field__money .field__input {
+  padding-left: 32px;
+}
+
+/* Foto-upload */
+.dropzone {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 36px 20px;
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.dropzone:hover {
+  border-color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.dropzone__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: 24px;
+}
+
+.dropzone__title {
+  font-weight: 800;
+}
+
+.dropzone__text {
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.dropzone__input {
+  max-width: 100%;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.dropzone__input::file-selector-button {
+  margin-right: 12px;
+  padding: 8px 16px;
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* Tips naast het formulier */
+.tips {
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
+  padding: 28px;
+  border-radius: var(--radius-md);
+  background: var(--color-sage-light);
+}
+
+.tips__title {
+  margin-top: 8px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.tips__list {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+  padding: 0;
+  list-style: none;
+  counter-reset: tip;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.tips__list li {
+  position: relative;
+  padding-left: 36px;
+  counter-increment: tip;
+}
+
+.tips__list li::before {
+  content: counter(tip);
+  position: absolute;
+  top: -2px;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.tag-new {
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+/* ============ 7. Foutpagina ============ */
+.error-page {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  padding-block: 96px;
+}
+
+.error-page__text {
+  max-width: 460px;
+  color: var(--color-muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* ============ 8. Mobiel ============ */
+@media (max-width: 900px) {
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .tips {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin {
+    padding-block: 24px 64px;
+  }
+
+  .admin-hero {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .stats {
+    gap: 8px;
+  }
+
+  .stats__item {
+    padding: 14px;
+  }
+
+  .stats__item dd {
+    font-size: 28px;
+  }
+
+  .stats__item dt {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+
+  .admin-list__head {
+    display: none;
+  }
+
+  .admin-list__item {
+    grid-template-columns: 1fr auto;
+    gap: 10px 16px;
+    padding: 16px;
+  }
+
+  .admin-list__product {
+    grid-column: 1 / -1;
+  }
+
+  .admin-list__date {
+    display: none;
+  }
+
+  .form-section {
+    padding: 20px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-form__actions {
+    flex-direction: column-reverse;
+  }
+
+  .admin-form__actions .btn {
+    width: 100%;
+  }
+}

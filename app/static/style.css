@@ -175,6 +175,7 @@ p {
     font-weight: 600;
     cursor: pointer;
     list-style: none;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
 .account-menu__toggle::-webkit-details-marker {

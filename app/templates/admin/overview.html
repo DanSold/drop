@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Beheer{% endblock %}
+
+{% block content %}
+<section class="container admin">
+  <header class="admin-hero">
+    <div>
+      <span class="pill">Beheer</span>
+      <h1 class="admin-hero__title">Producten</h1>
+      <p class="admin-hero__text">Voeg nieuwe items toe en houd overzicht over wat er te koop is en wat al verkocht is.</p>
+    </div>
+    <a class="btn" href="/beheer/nieuw">Nieuw product <span class="btn__arrow" aria-hidden="true">+</span></a>
+  </header>
+
+  <dl class="stats">
+    <div class="stats__item">
+      <dt>Totaal</dt>
+      <dd>{{ stats.total }}</dd>
+    </div>
+    <div class="stats__item">
+      <dt>Te koop</dt>
+      <dd>{{ stats.available }}</dd>
+    </div>
+    <div class="stats__item stats__item--dark">
+      <dt>Verkocht</dt>
+      <dd>{{ stats.sold }}</dd>
+    </div>
+  </dl>
+
+  {% if added %}
+    <p class="notice" role="status">
+      <span class="notice__icon" aria-hidden="true">✓</span>
+      <span><strong>{{ added.name }}</strong> staat nu in de catalogus.</span>
+    </p>
+  {% endif %}
+
+  {% if products %}
+    <div class="panel">
+      <div class="admin-list__head" aria-hidden="true">
+        <span>Item</span>
+        <span>Prijs</span>
+        <span>Status</span>
+        <span>Toegevoegd</span>
+      </div>
+      <ul class="admin-list">
+        {% for product in products %}
+          <li class="admin-list__item">
+            <div class="admin-list__product">
+              {% if product.main_image %}
+                <img class="admin-list__photo" src="{{ product.main_image }}" alt="" width="64" height="64" loading="lazy">
+              {% else %}
+                <img class="admin-list__photo" src="{{ url_for('static', path='img/error.png') }}" alt="" width="64" height="64">
+              {% endif %}
+              <div>
+                <p class="admin-list__name">{{ product.name }}</p>
+                <p class="admin-list__meta">
+                  {{ category_labels[product.category] }} · Maat {{ product.size }} · Staat: {{ condition_labels[product.condition] }}
+                </p>
+              </div>
+            </div>
+            <p class="admin-list__price">{{ product.price | euro }}</p>
+            <p>
+              <span class="status {{ 'status--sold' if product.is_sold else 'status--available' }}">
+                {{ "Verkocht" if product.is_sold else "Te koop" }}
+              </span>
+            </p>
+            <p class="admin-list__date">{{ product.created_at.strftime("%d-%m-%Y") }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% else %}
+    <div class="empty-panel">
+      <a class="empty-panel__plus" href="/beheer/nieuw" aria-label="Nieuw product">+</a>
+      <h2 class="empty-panel__title">Nog geen producten</h2>
+      <p class="empty-panel__text">Voeg je eerste item toe. Het verschijnt meteen hier en in de catalogus.</p>
+      <a class="btn btn--small" href="/beheer/nieuw">Eerste product toevoegen</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
