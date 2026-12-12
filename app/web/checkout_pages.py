@@ -10,7 +10,13 @@ from app.db.database import get_session
 from app.models import Product, User
 from app.models.enums import UserRole
 from app.schemas.order import BANKS, CheckoutForm
-from app.services.orders import SHIPPING_COSTS, ProductUnavailable, get_user_order, place_order
+from app.services.orders import (
+    SHIPPING_COSTS,
+    ProductUnavailable,
+    get_user_order,
+    list_user_orders,
+    place_order,
+)
 from app.services.products import get_product
 from app.web.forms import form_errors
 from app.web.templating import templates
@@ -125,4 +131,15 @@ async def order_confirmation(
         raise HTTPException(status.HTTP_404_NOT_FOUND)
     return templates.TemplateResponse(
         request, "checkout/confirmation.html", {"current_user": user, "order": order}
+    )
+
+@router.get("/bestellingen")
+async def order_history(
+    request: Request,
+    user: User = Depends(require_buyer_page),
+    session: AsyncSession = Depends(get_session),
+):
+    orders = await list_user_orders(session, user)
+    return templates.TemplateResponse(
+        request, "orders/list.html", {"current_user": user, "orders": orders}
     )

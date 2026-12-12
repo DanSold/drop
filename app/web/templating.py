@@ -12,6 +12,8 @@ from app.models.enums import (
     Size,
 )
 
+from datetime import datetime
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 templates = Jinja2Templates(directory=BASE_DIR / "templates")
@@ -58,8 +60,17 @@ def format_euro(value: Decimal) -> str:
         return f"€ {int(value)}"
     return f"€ {value:.2f}".replace(".", ",")
 
+MONTHS = (
+    "januari", "februari", "maart", "april", "mei", "juni",
+    "juli", "augustus", "september", "oktober", "november", "december",
+)
+
+
+def format_date(value: datetime) -> str:
+    return f"{value.day} {MONTHS[value.month - 1]} {value.year}"
 
 templates.env.filters["euro"] = format_euro
+templates.env.filters["datum"] = format_date
 templates.env.globals.update(
     category_labels=CATEGORY_LABELS,
     condition_labels=CONDITION_LABELS,

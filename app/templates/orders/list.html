@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Mijn bestellingen{% endblock %}
+
+{% block header_center %}
+    <a class="nav-link back-link" href="/#catalogus">← Terug naar catalogus</a>
+{% endblock %}
+
+{% block content %}
+<section class="container orders">
+    <div class="orders__head">
+        <div>
+            <p class="eyebrow">Jouw account</p>
+            <h1 class="page-title">Mijn bestellingen</h1>
+        </div>
+        {% if orders %}
+            <p class="orders__count">{{ orders | length }} {{ "bestelling" if orders | length == 1 else "bestellingen" }}</p>
+        {% endif %}
+    </div>
+
+    {% if orders %}
+        <ul class="order-list">
+            {% for order in orders %}
+                <li>
+                    <a class="order-row" href="/bestellingen/{{ order.id }}">
+                        <img class="order-row__image"
+                             src="{{ order.product.main_image or url_for('static', path='img/error.png') }}"
+                             alt="" width="88" height="96" loading="lazy">
+
+                        <div class="order-row__main">
+                            <p class="order-row__number">#{{ "%05d" | format(order.id) }} · {{ order.created_at | datum }}</p>
+                            <h2 class="order-row__name">{{ order.product.name }}</h2>
+                            <p class="order-row__meta">
+                                Maat {{ size_labels[order.product.size] }} · Staat {{ condition_labels[order.product.condition] }}
+                            </p>
+                        </div>
+
+                        <div class="order-row__delivery">
+                            <span class="status-badge">{{ status_labels[order.status] }}</span>
+                            <p class="order-row__meta">{{ shipping_labels[order.shipping_method] }}</p>
+                        </div>
+
+                        <p class="order-row__total">{{ order.total | euro }}</p>
+                        <span class="order-row__arrow" aria-hidden="true">→</span>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div class="catalog-empty">
+            <h2 class="catalog-empty__title">Nog geen bestellingen</h2>
+            <p class="catalog-empty__text">Zodra je iets koopt, vind je het hier terug.</p>
+            <a class="btn" href="/#catalogus">Naar de catalogus <span class="btn__arrow" aria-hidden="true">→</span></a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
