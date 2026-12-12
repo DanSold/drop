@@ -251,3 +251,184 @@
         padding: 0 14px;
     }
 }
+
+/* ============ 6. Filterbalk in de header ============ */
+/* Alleen voor schermlezers: labels die je niet ziet */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* na "Toon" springt de pagina naar #catalogus: niet onder de sticky header verstoppen */
+.catalog {
+    scroll-margin-top: calc(var(--header-height) + 8px);
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+/* verticale lijn tussen logo en filters, zoals in het ontwerp */
+.toolbar::before {
+    content: "";
+    flex: none;
+    width: 1px;
+    height: 32px;
+    margin-right: 8px;
+    background: var(--color-border);
+}
+
+.pill-select {
+    flex: none;
+    height: 36px;
+    padding: 0 34px 0 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23142D42' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;
+    color: var(--color-text);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    appearance: none;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.pill-select:hover {
+    border-color: var(--color-text);
+}
+
+.pill-select.is-active {
+    border-color: var(--color-text);
+    background-color: var(--color-sage-light);
+}
+
+.price-range {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: #DCE3E0;
+    color: var(--color-muted);
+    font-size: 13px;
+    transition: border-color 0.2s;
+}
+
+.price-range:hover,
+.price-range.is-active {
+    border-color: var(--color-text);
+}
+
+.price-range:focus-within {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.price-range input {
+    width: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 600;
+    outline: none;
+}
+
+.price-range input::placeholder {
+    color: var(--color-muted);
+    font-weight: 400;
+}
+
+.pill-select:focus-visible,
+.toolbar__submit:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.toolbar__submit {
+    flex: none;
+    height: 36px;
+    padding: 0 18px;
+    border: 1px solid var(--color-text);
+    border-radius: var(--radius-pill);
+    background: var(--color-text);
+    color: var(--color-bg);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.toolbar__submit:hover {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+}
+
+.toolbar__reset {
+    flex: none;
+    padding: 0 6px;
+    color: var(--color-muted);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.toolbar__reset:hover {
+    color: var(--color-text);
+}
+
+/* Kleiner scherm: filters op een eigen rij onder logo en account,
+   horizontaal te scrollen met de vinger */
+@media (max-width: 1200px) {
+    .site-header__inner:has(.toolbar) {
+        flex-wrap: wrap;
+        row-gap: 12px;
+        padding-top: 12px;
+    }
+
+    .site-header__center:has(.toolbar) {
+        order: 3;
+        flex-basis: 100%;
+        margin-inline: calc(var(--gutter) * -1);
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .site-header__center:has(.toolbar)::-webkit-scrollbar {
+        display: none;
+    }
+
+    .toolbar {
+        width: max-content;
+        padding: 0 var(--gutter) 12px;
+    }
+
+    .toolbar::before {
+        display: none;
+    }
+
+    .catalog {
+        scroll-margin-top: 124px;
+    }
+
+    /* account-menu blijft rechts naast het logo */
+    .site-header__inner:has(.toolbar) .site-header__nav {
+        margin-left: auto;
+    }
+}
