@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}Afrekenen{% endblock %}
+
+{% block header_center %}
+    <a class="nav-link back-link" href="/product/{{ product.id }}">← Terug naar item</a>
+{% endblock %}
+
+{% macro choice(group, value, title, subtitle, price, checked) %}
+    <label class="choice">
+        <input class="choice__radio" type="radio" name="{{ group }}" id="{{ group }}-{{ value }}"
+               value="{{ value }}" {% if checked %}checked{% endif %}>
+        <span class="choice__body">
+            <span class="choice__title">{{ title }}</span>
+            {% if subtitle %}<span class="choice__subtitle">{{ subtitle }}</span>{% endif %}
+        </span>
+        {% if price %}<span class="choice__price">{{ price }}</span>{% endif %}
+    </label>
+{% endmacro %}
+
+{% block content %}
+<form class="container checkout" action="/afrekenen/{{ product.id }}" method="post" novalidate>
+    <div class="checkout__main">
+        <p class="eyebrow">Bijna van jou</p>
+        <h1 class="page-title">Afrekenen</h1>
+
+        {% if errors %}
+            <p class="alert" role="alert">Controleer de gemarkeerde velden.</p>
+        {% endif %}
+
+        <section class="checkout__section">
+            <h2 class="checkout__heading">Contact &amp; bezorging</h2>
+
+            {% with name="full_name", label="Volledige naam", value=form.get("full_name"),
+                    placeholder="Voor- en achternaam", autocomplete="name" %}
+                {% include "partials/field.html" %}
+            {% endwith %}
+
+            <div class="form-grid">
+                {% with name="email", label="E-mailadres", type="email", value=form.get("email"),
+                        placeholder="naam@email.nl", autocomplete="email" %}
+                    {% include "partials/field.html" %}
+                {% endwith %}
+                {% with name="phone", label="Telefoonnummer", type="tel", value=form.get("phone"),
+                        placeholder="+31 6 12345678", autocomplete="tel" %}
+                    {% include "partials/field.html" %}
+                {% endwith %}
+            </div>
+
+            {% with name="address", label="Adres", value=form.get("address"),
+                    placeholder="Straat en huisnummer", autocomplete="street-address" %}
+                {% include "partials/field.html" %}
+            {% endwith %}
+
+            <div class="form-grid">
+                {% with name="postal_code", label="Postcode", value=form.get("postal_code"),
+                        placeholder="1234 AB", autocomplete="postal-code" %}
+                    {% include "partials/field.html" %}
+                {% endwith %}
+                {% with name="city", label="Plaats", value=form.get("city"),
+                        placeholder="Amsterdam", autocomplete="address-level2" %}
+                    {% include "partials/field.html" %}
+                {% endwith %}
+            </div>
+        </section>
+
+        <fieldset class="checkout__section">
+            <legend class="checkout__heading">Bezorgmethode</legend>
+            <div class="choices">
+                {{ choice("shipping_method", "postnl", "PostNL met tracking", "1–2 werkdagen",
+                          shipping_costs["postnl"] | euro, form.get("shipping_method") != "ophalen") }}
+                {{ choice("shipping_method", "ophalen", "Ophalen in store", "Morgen beschikbaar",
+                          "Gratis", form.get("shipping_method") == "ophalen") }}
+            </div>
+        </fieldset>
+
+        <fieldset class="checkout__section">
+            <legend class="checkout__heading">Betaling</legend>
+            <div class="choices">
+                <div class="choice-group">
+                    {{ choice("payment_method", "ideal", "iDEAL", "Direct via je eigen bank", "",
+                              form.get("payment_method") not in ("creditcard", "paypal")) }}
+                    <div class="choice__extra field{% if errors.get('bank') %} field--error{% endif %}">
+                        <label class="field__label" for="bank">Kies je bank</label>
+                        <select class="field__input field__select" id="bank" name="bank"
+                                {% if errors.get('bank') %}aria-invalid="true" aria-describedby="bank-error"{% endif %}>
+                            <option value="">Selecteer…</option>
+                            {% for bank in banks %}
+                                <option value="{{ bank }}" {% if form.get("bank") == bank %}selected{% endif %}>{{ bank }}</option>
+                            {% endfor %}
+                        </select>
+                        {% if errors.get("bank") %}
+                            <p class="field__error" id="bank-error">{{ errors["bank"] }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+                {{ choice("payment_method", "creditcard", "Creditcard", "Visa of Mastercard", "",
+                          form.get("payment_method") == "creditcard") }}
+                {{ choice("payment_method", "paypal", "PayPal", "Betaal met je PayPal-account", "",
+                          form.get("payment_method") == "paypal") }}
+            </div>
+            <p class="checkout__demo">Dit is een demo-winkel: de betaling wordt gesimuleerd en er wordt niets afgeschreven.</p>
+        </fieldset>
+    </div>
+
+    <aside class="checkout__summary card">
+        <h2 class="card__title">Jouw bestelling</h2>
+
+        <div class="summary-item">
+            <img class="summary-item__image"
+                 src="{{ product.main_image or url_for('static', path='img/error.png') }}" alt="" width="64" height="72">
+            <div>
+                <p class="summary-item__name">{{ product.name }}</p>
+                <p class="summary-item__meta">Maat {{ size_labels[product.size] }} · Staat {{ condition_labels[product.condition] }}</p>
+                <p class="summary-item__price">{{ product.price | euro }}</p>
+            </div>
+        </div>
+
+        <dl class="summary-rows">
+            <div class="summary-row">
+                <dt>Item</dt>
+                <dd>{{ product.price | euro }}</dd>
+            </div>
+            <div class="summary-row">
+                <dt>Verzending</dt>
+                <dd>
+                    <span class="only-postnl">{{ shipping_costs["postnl"] | euro }}</span>
+                    <span class="only-ophalen">Gratis</span>
+                </dd>
+            </div>
+            <div class="summary-row summary-row--total">
+                <dt>Totaal</dt>
+                <dd>
+                    <span class="only-postnl">{{ (product.price + shipping_costs["postnl"]) | euro }}</span>
+                    <span class="only-ophalen">{{ product.price | euro }}</span>
+                </dd>
+            </div>
+        </dl>
+
+        <button class="btn btn--block" type="submit">Bestelling plaatsen</button>
+        <p class="checkout__terms">Door te bestellen ga je akkoord met de voorwaarden.</p>
+    </aside>
+</form>
+{% endblock %}
