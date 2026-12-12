@@ -1,0 +1,377 @@
+/* =========================================================
+   checkout.css — afrekenen en bevestiging
+   Wordt na style.css en pages.css geladen.
+   ========================================================= */
+
+/* ============ 1. Indeling ============ */
+.checkout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    align-items: start;
+    gap: 64px;
+    padding-top: 48px;
+    padding-bottom: 96px;
+}
+
+.checkout__main {
+    display: grid;
+    gap: 40px;
+    min-width: 0;
+}
+
+.checkout__main .page-title {
+    margin-top: 8px;
+}
+
+.checkout__main .alert {
+    margin-top: -16px;
+}
+
+.checkout__section {
+    display: grid;
+    gap: 18px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+/* Kop met lijn erachter, zoals "Bezorgmethode ———" */
+.checkout__heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    float: left; /* legend binnen de fieldset houden */
+    width: 100%;
+    margin-bottom: 4px;
+    padding: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.checkout__heading::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--color-border);
+}
+
+.checkout__heading + * {
+    clear: both;
+}
+
+/* Velden naast elkaar blijven bovenaan uitgelijnd, ook met een foutmelding */
+.checkout .form-grid {
+    align-items: start;
+}
+
+/* ============ 2. Keuzeblokken (bezorging en betaling) ============ */
+.choices {
+    display: grid;
+    gap: 10px;
+}
+
+.choice {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 64px;
+    padding: 14px 18px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.choice:hover {
+    border-color: var(--color-muted);
+}
+
+.choice:has(.choice__radio:checked) {
+    border-color: var(--color-text);
+    box-shadow: 0 0 0 1px var(--color-text);
+}
+
+.choice__radio {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--color-text);
+}
+
+.choice__radio:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+.choice__body {
+    display: grid;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+}
+
+.choice__title {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.choice__subtitle {
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+.choice__price {
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Bankkeuze verschijnt alleen als iDEAL is gekozen */
+.choice-group {
+    display: grid;
+    gap: 10px;
+}
+
+.choice__extra {
+    display: none;
+    padding: 4px 18px 8px;
+}
+
+.choice-group:has(.choice__radio:checked) .choice__extra {
+    display: grid;
+}
+
+.checkout__demo {
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--color-sage-light);
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+/* ============ 3. Overzicht "Jouw bestelling" ============ */
+.checkout__summary {
+    position: sticky;
+    top: calc(var(--header-height) + 24px);
+    display: grid;
+    gap: 20px;
+}
+
+.summary-item {
+    display: flex;
+    gap: 14px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--color-sage);
+}
+
+.summary-item__image {
+    flex: none;
+    width: 64px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    background: #E4EAEE;
+}
+
+.summary-item__name {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.summary-item__meta {
+    margin-top: 2px;
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+.summary-item__price {
+    margin-top: 6px;
+    font-weight: 700;
+}
+
+.summary-rows {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--color-muted);
+    font-size: 14px;
+}
+
+.summary-row dd {
+    margin: 0;
+    color: var(--color-text);
+}
+
+.summary-row--total {
+    margin-top: 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-sage);
+    color: var(--color-text);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+/* Verzendkosten en totaal wisselen mee met de gekozen bezorgmethode */
+.only-ophalen {
+    display: none;
+}
+
+.checkout:has(#shipping_method-ophalen:checked) .only-postnl {
+    display: none;
+}
+
+.checkout:has(#shipping_method-ophalen:checked) .only-ophalen {
+    display: inline;
+}
+
+.checkout__terms {
+    margin-top: -8px;
+    color: var(--color-muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* ============ 4. Bevestiging ============ */
+.confirmation {
+    display: grid;
+    gap: 40px;
+    max-width: 960px;
+    padding-top: 56px;
+    padding-bottom: 96px;
+}
+
+.confirmation__head {
+    display: grid;
+    justify-items: start;
+    gap: 8px;
+}
+
+.confirmation__icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 8px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: var(--color-surface);
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.confirmation__text {
+    max-width: 560px;
+    color: var(--color-muted);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.confirmation__text strong {
+    color: var(--color-text);
+}
+
+.confirmation__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 32px;
+}
+
+.confirmation__grid .card {
+    display: grid;
+    gap: 20px;
+}
+
+.details {
+    display: grid;
+    gap: 0;
+    margin: 0;
+}
+
+.details__item {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.details__item:first-child {
+    padding-top: 0;
+}
+
+.details dt {
+    color: var(--color-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.details dd {
+    margin: 6px 0 0;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--color-sage-light);
+    color: var(--color-accent);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.confirmation__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* ============ 5. Tablet en mobiel ============ */
+@media (max-width: 1024px) {
+    .checkout {
+        grid-template-columns: minmax(0, 1fr) 320px;
+        gap: 32px;
+    }
+}
+
+@media (max-width: 768px) {
+    .checkout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding-top: 24px;
+        padding-bottom: 64px;
+    }
+
+    .checkout__summary {
+        position: static;
+    }
+
+    .checkout .form-grid,
+    .confirmation__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .confirmation {
+        padding-top: 32px;
+    }
+
+    .confirmation__actions .btn {
+        flex: 1 1 100%;
+        justify-content: center;
+    }
+}

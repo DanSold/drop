@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Bestelling #{{ order.id }}{% endblock %}
+
+{% block content %}
+<section class="container confirmation">
+    <div class="confirmation__head">
+        <span class="confirmation__icon" aria-hidden="true">✓</span>
+        <p class="eyebrow">Betaling geslaagd</p>
+        <h1 class="page-title">Bedankt voor je bestelling!</h1>
+        <p class="confirmation__text">
+            Bestelnummer <strong>#{{ "%05d" | format(order.id) }}</strong>.
+            {% if order.shipping_method == "postnl" %}
+                We versturen je item binnen 1–2 werkdagen met PostNL.
+            {% else %}
+                Je kunt je item morgen ophalen in de store.
+            {% endif %}
+        </p>
+    </div>
+
+    <div class="confirmation__grid">
+        <div class="card">
+            <h2 class="card__title">Jouw item</h2>
+            <div class="summary-item">
+                <img class="summary-item__image"
+                     src="{{ order.product.main_image or url_for('static', path='img/error.png') }}" alt="" width="64" height="72">
+                <div>
+                    <p class="summary-item__name">{{ order.product.name }}</p>
+                    <p class="summary-item__meta">Maat {{ size_labels[order.product.size] }} · Staat {{ condition_labels[order.product.condition] }}</p>
+                    <p class="summary-item__price">{{ order.price_at_purchase | euro }}</p>
+                </div>
+            </div>
+            <dl class="summary-rows">
+                <div class="summary-row">
+                    <dt>Item</dt>
+                    <dd>{{ order.price_at_purchase | euro }}</dd>
+                </div>
+                <div class="summary-row">
+                    <dt>Verzending</dt>
+                    <dd>{{ order.shipping_cost | euro if order.shipping_cost else "Gratis" }}</dd>
+                </div>
+                <div class="summary-row summary-row--total">
+                    <dt>Totaal betaald</dt>
+                    <dd>{{ order.total | euro }}</dd>
+                </div>
+            </dl>
+        </div>
+
+        <dl class="details">
+            <div class="details__item">
+                <dt>Bezorging</dt>
+                <dd>
+                    {{ shipping_labels[order.shipping_method] }}<br>
+                    {% if order.shipping_method == "postnl" %}
+                        {{ order.full_name }}<br>{{ order.address }}<br>{{ order.postal_code }} {{ order.city }}
+                    {% else %}
+                        Op naam van {{ order.full_name }}
+                    {% endif %}
+                </dd>
+            </div>
+            <div class="details__item">
+                <dt>Betaling</dt>
+                <dd>{{ payment_labels[order.payment_method] }}{% if order.bank %} · {{ order.bank }}{% endif %}</dd>
+            </div>
+            <div class="details__item">
+                <dt>Contact</dt>
+                <dd>{{ order.email }}<br>{{ order.phone }}</dd>
+            </div>
+            <div class="details__item">
+                <dt>Status</dt>
+                <dd><span class="status-badge">{{ status_labels[order.status] }}</span></dd>
+            </div>
+        </dl>
+    </div>
+
+    <div class="confirmation__actions">
+        <a class="btn" href="/">Verder winkelen <span class="btn__arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--outline" href="/bestellingen">Mijn bestellingen</a>
+    </div>
+</section>
+{% endblock %}

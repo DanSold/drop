@@ -9,7 +9,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.api import auth
 from app.db.database import engine, get_session
-from app.web import admin_pages, auth_pages, pages
+from app.web import admin_pages, auth_pages, checkout_pages, pages
 from app.web.templating import BASE_DIR, templates
 
 
@@ -27,6 +27,7 @@ app.include_router(auth.router)
 app.include_router(pages.router)
 app.include_router(auth_pages.router)
 app.include_router(admin_pages.router)
+app.include_router(checkout_pages.router)
 
 
 @app.exception_handler(StarletteHTTPException)

@@ -3,7 +3,14 @@ from pathlib import Path
 
 from fastapi.templating import Jinja2Templates
 
-from app.models.enums import Category, ProductCondition, Size
+from app.models.enums import (
+    Category,
+    OrderStatus,
+    PaymentMethod,
+    ProductCondition,
+    ShippingMethod,
+    Size,
+)
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -28,6 +35,23 @@ CONDITION_LABELS = {
     ProductCondition.SLECHT: "Slecht",
 }
 
+SHIPPING_LABELS = {
+    ShippingMethod.POSTNL: "PostNL met tracking",
+    ShippingMethod.OPHALEN: "Ophalen in store",
+}
+
+PAYMENT_LABELS = {
+    PaymentMethod.IDEAL: "iDEAL",
+    PaymentMethod.CREDITCARD: "Creditcard",
+    PaymentMethod.PAYPAL: "PayPal",
+}
+
+STATUS_LABELS = {
+    OrderStatus.BETAALD: "Betaald",
+    OrderStatus.VERZONDEN: "Verzonden",
+    OrderStatus.BEZORGD: "Bezorgd",
+}
+
 
 def format_euro(value: Decimal) -> str:
     if value == value.to_integral_value():
@@ -40,4 +64,7 @@ templates.env.globals.update(
     category_labels=CATEGORY_LABELS,
     condition_labels=CONDITION_LABELS,
     size_labels={size: size.value for size in Size},
+    shipping_labels=SHIPPING_LABELS,
+    payment_labels=PAYMENT_LABELS,
+    status_labels=STATUS_LABELS,
 )
